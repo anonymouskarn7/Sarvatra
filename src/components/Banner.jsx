@@ -1,7 +1,49 @@
 import React from "react";
 import "./banner.css";
 
-function Banner() {
+function Banner({
+  setSelectedCategory,
+}) {
+
+  /* SCROLL TO PRODUCTS */
+
+  const scrollToProducts = () => {
+
+    const section =
+      document.getElementById(
+        "products-section"
+      );
+
+    section?.scrollIntoView({
+      behavior: "smooth",
+    });
+
+  };
+
+  /* CATEGORY CLICK */
+
+  const goToCategory = (
+    category
+  ) => {
+
+    setSelectedCategory(
+      category
+    );
+
+    setTimeout(() => {
+
+      document
+        .getElementById(
+          "products-section"
+        )
+        ?.scrollIntoView({
+          behavior: "smooth",
+        });
+
+    }, 100);
+
+  };
+
   return (
     <>
       <div className="hero-section">
@@ -33,7 +75,11 @@ function Banner() {
                     premium quality.
                   </p>
 
-                  <button>
+                  <button
+                    onClick={
+                      scrollToProducts
+                    }
+                  >
                     Shop Now
                   </button>
 
@@ -47,22 +93,60 @@ function Banner() {
 
             <div className="col-lg-4">
 
-              <div className="promo-card promo-one mb-4">
+              {/* GROCERIES */}
+
+              <div
+                className="promo-card promo-one mb-4"
+                onClick={() =>
+                  goToCategory(
+                    "groceries"
+                  )
+                }
+
+                style={{
+                  cursor: "pointer",
+                }}
+              >
 
                 <div>
-                  <h4>Fresh Groceries</h4>
 
-                  <p>Healthy organic products</p>
+                  <h4>
+                    Fresh Groceries
+                  </h4>
+
+                  <p>
+                    Healthy organic products
+                  </p>
+
                 </div>
 
               </div>
 
-              <div className="promo-card promo-two">
+              {/* GADGETS */}
+
+              <div
+                className="promo-card promo-two"
+                onClick={() =>
+                  goToCategory(
+                    "mobile-accessories"
+                  )
+                }
+
+                style={{
+                  cursor: "pointer",
+                }}
+              >
 
                 <div>
-                  <h4>Smart Gadgets</h4>
 
-                  <p>Latest tech collection</p>
+                  <h4>
+                    Smart Gadgets
+                  </h4>
+
+                  <p>
+                    Latest tech collection
+                  </p>
+
                 </div>
 
               </div>

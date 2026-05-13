@@ -16,15 +16,18 @@ import Categories from "./components/Categories";
 import FlashSale from "./components/FlashSale";
 import Products from "./components/Products";
 import Footer from "./components/Footer";
+
+/* PAGES */
+
 import About from "./pages/About";
 import Careers from "./pages/Careers";
 import Blog from "./pages/Blog";
 import Contact from "./pages/Contact";
 import SearchPage from "./pages/SearchPage";
-/* PAGES */
-
 import ProductDetails from "./pages/ProductDetails";
 import Cart from "./pages/Cart";
+import Account from "./pages/Account";
+import Wishlist from "./pages/Wishlist";
 
 function App() {
 
@@ -59,7 +62,11 @@ function App() {
           path="/"
           element={
             <>
-              <Banner />
+              <Banner
+  setSelectedCategory={
+    setSelectedCategory
+  }
+/>
 
               <Categories
                 setSelectedCategory={
@@ -94,6 +101,22 @@ function App() {
           element={<Cart />}
         />
 
+        {/* ACCOUNT */}
+
+        <Route
+          path="/account"
+          element={<Account />}
+        />
+
+        {/* WISHLIST */}
+
+        <Route
+          path="/wishlist"
+          element={<Wishlist />}
+        />
+
+        {/* OTHER PAGES */}
+
         <Route
           path="/about"
           element={<About />}
@@ -114,19 +137,18 @@ function App() {
           element={<Contact />}
         />
 
-         <Route
-        path="/search/:query"
-        element={<SearchPage />}
-      />
+        {/* SEARCH */}
+
+        <Route
+          path="/search/:query"
+          element={<SearchPage />}
+        />
 
       </Routes>
-
-     
 
       {/* FOOTER */}
 
       <Footer />
-
     </>
   );
 }

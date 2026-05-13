@@ -1,4 +1,9 @@
-import React, { useEffect, useState } from "react";
+import React, {
+  useEffect,
+  useState,
+  useContext,
+} from "react";
+
 import "./productdetails.css";
 
 import { useParams } from "react-router-dom";
@@ -9,11 +14,17 @@ import {
   FaHeart,
 } from "react-icons/fa";
 
+import { CartContext } from "../context/CartContext";
+
 function ProductDetails() {
 
   const { id } = useParams();
 
-  const [product, setProduct] = useState(null);
+  const { addToCart } =
+    useContext(CartContext);
+
+  const [product, setProduct] =
+    useState(null);
 
   useEffect(() => {
 
@@ -24,7 +35,11 @@ function ProductDetails() {
   }, [id]);
 
   if (!product) {
-    return <h2 className="loading">Loading...</h2>;
+    return (
+      <h2 className="loading">
+        Loading...
+      </h2>
+    );
   }
 
   return (
@@ -43,7 +58,7 @@ function ProductDetails() {
 
                 <img
                   src={product.thumbnail}
-                  alt=""
+                  alt={product.title}
                 />
 
               </div>
@@ -92,7 +107,12 @@ function ProductDetails() {
 
                 <div className="details-buttons">
 
-                  <button className="cart-btn">
+                  <button
+                    className="cart-btn"
+                    onClick={() =>
+                      addToCart(product)
+                    }
+                  >
 
                     <FaShoppingCart />
 

@@ -1,8 +1,8 @@
 import React, {
   useContext,
   useEffect,
-  useRef,
   useState,
+  useRef,
 } from "react";
 
 import "./header.css";
@@ -27,122 +27,115 @@ import gsap from "gsap";
 
 function Header() {
 
-  const { cart }
-    = useContext(CartContext);
+  const { cart } =
+    useContext(CartContext);
 
-  const navigate = useNavigate();
+  const navigate =
+    useNavigate();
 
-  /* SEARCH STATE */
+  const [search, setSearch] =
+    useState("");
 
-  const [search, setSearch]
-    = useState("");
+  const [products, setProducts] =
+    useState([]);
 
-  /* SAMPLE PRODUCTS */
+  /* LOGO LETTERS */
 
-  const products = [
-    "iPhone 15",
-    "Samsung TV",
-    "Nike Shoes",
-    "MacBook Air",
-    "Gaming Mouse",
-    "Bluetooth Speaker",
-    "Laptop Bag",
-    "Headphones",
-    "Smart Watch",
-    "Camera",
-    "Keyboard",
-    "iPhone Charger",
-    "Mens TShirt",
-    "Mens Oversized TShirt",
-    "Mens Hoodie",
-    "Mobile",
-  ];
+  const lettersRef =
+    useRef([]);
 
-  /* FILTER PRODUCTS */
+  const logoText =
+    "Sarvatra".split("");
 
-  const filteredProducts =
-    products.filter((item) =>
-      item.toLowerCase().includes(search.toLowerCase())
-    );
-
-  /* HANDLE SEARCH */
-
-  const handleSearch = (value) => {
-
-    if (value.trim() !== "") {
-
-      navigate(`/search/${value}`);
-
-      setSearch("");
-    }
-  };
-
-  /* GSAP REF */
-
-  const welcomeRef = useRef();
-
-  /* GSAP ANIMATION */
+  /* FETCH PRODUCTS + LOGO ANIMATION */
 
   useEffect(() => {
 
+    fetch(
+      "https://dummyjson.com/products"
+    )
+      .then((res) => res.json())
+      .then((data) =>
+        setProducts(data.products)
+      );
+
+    /* GSAP LOGO ANIMATION */
+
     gsap.fromTo(
-      welcomeRef.current,
+
+      lettersRef.current,
+
       {
-        x: -120,
+        opacity: 0,
+        y: 20,
       },
+
       {
-        x: 120,
+        opacity: 1,
+        y: 0,
 
-        duration: 2.5,
+        stagger: 0.12,
 
-        ease: "power1.inOut",
+        duration: 0.6,
+
+        ease: "power3.out",
 
         repeat: -1,
 
-        yoyo: true,
+        repeatDelay: 1,
       }
+
     );
 
   }, []);
 
+  /* FILTER PRODUCTS */
+
+  const filteredProducts =
+    products
+      .filter((product) =>
+        product.title
+          .toLowerCase()
+          .includes(
+            search.toLowerCase()
+          )
+      )
+      .slice(0, 6);
+
+  /* HANDLE SEARCH */
+
+  const handleSearch = (
+    value
+  ) => {
+
+    if (!value.trim())
+      return;
+
+    navigate(
+      `/search/${value}`
+    );
+
+    setSearch("");
+
+  };
+
   return (
     <>
-      {/* ================= TOP HEADER ================= */}
+      {/* TOP HEADER */}
 
       <div className="top-header py-2">
 
-        <div className="container">
+        <div className="container text-center">
 
-          <div className="d-flex justify-content-between align-items-center flex-wrap">
+          <div
+            className="top-left"
+            style={{
+              fontSize: "20px",
+              fontWeight: "600",
+            }}
+          >
 
-            {/* LEFT */}
-
-            <div
-              className="top-left"
-              ref={welcomeRef}
-            >
-
-              🌿 Welcome to Sarvatra
-
-            </div>
-
-            {/* RIGHT */}
-
-            <div className="top-right d-flex align-items-center gap-4">
-
-              <span>
-                Track Order
-              </span>
-
-              <span>
-                Wishlist
-              </span>
-
-              <span>
-                Support
-              </span>
-
-            </div>
+            🌿 Welcome to Sarvatra
 
           </div>
 
@@ -150,7 +143,7 @@ function Header() {
 
       </div>
 
-      {/* ================= MAIN HEADER ================= */}
+      {/* MAIN HEADER */}
 
       <div className="main-header py-3">
 
@@ -167,7 +160,32 @@ function Header() {
                 className="logo text-decoration-none"
               >
 
-                Sarvatra
+                {
+                  logoText.map(
+                    (
+                      letter,
+                      index
+                    ) => (
+
+                      <span
+                        key={index}
+
+                        ref={(el) =>
+                          lettersRef.current[index] = el
+                        }
+
+                        style={{
+                          display: "inline-block",
+                        }}
+                      >
+
+                        {letter}
+
+                      </span>
+
+                    )
+                  )
+                }
 
               </Link>
 
@@ -181,22 +199,20 @@ function Header() {
 
                 <input
                   type="text"
-                  placeholder="Search products..."
                   className="form-control"
+                  placeholder="Search products..."
                   value={search}
+
                   onChange={(e) =>
-                    setSearch(e.target.value)
+                    setSearch(
+                      e.target.value
+                    )
                   }
 
-                  onKeyDown={(e) => {
-
-                    if (e.key === "Enter") {
-
-                      handleSearch(search);
-
-                    }
-
-                  }}
+                  onKeyDown={(e) =>
+                    e.key === "Enter" &&
+                    handleSearch(search)
+                  }
                 />
 
                 <button
@@ -212,26 +228,52 @@ function Header() {
                 {/* SEARCH DROPDOWN */}
 
                 {search && (
+
                   <div className="search-dropdown">
 
                     {filteredProducts.length > 0 ? (
 
-                      filteredProducts.map((item, index) => (
+                      filteredProducts.map(
+                        (product) => (
 
-                        <div
-                          key={index}
-                          className="search-item"
+                          <div
+                            key={product.id}
+                            className="search-item"
+                            onClick={() =>
+                              handleSearch(
+                                product.title
+                              )
+                            }
+                          >
 
-                          onClick={() =>
-                            handleSearch(item)
-                          }
-                        >
+                            <img
+                              src={
+                                product.thumbnail
+                              }
 
-                          {item}
+                              alt={
+                                product.title
+                              }
 
-                        </div>
+                              width="45"
+                              height="45"
 
-                      ))
+                              style={{
+                                objectFit:
+                                  "cover",
+                                borderRadius:
+                                  "6px",
+                                marginRight:
+                                  "10px",
+                              }}
+                            />
+
+                            {product.title}
+
+                          </div>
+
+                        )
+                      )
 
                     ) : (
 
@@ -244,6 +286,7 @@ function Header() {
                     )}
 
                   </div>
+
                 )}
 
               </div>
@@ -254,11 +297,14 @@ function Header() {
 
             <div className="col-lg-4">
 
-              <div className="header-icons d-flex justify-content-end align-items-center gap-4">
+              <div className="header-icons d-flex justify-content-end gap-4">
 
                 {/* ACCOUNT */}
 
-                <div className="icon-box">
+                <Link
+                  to="/account"
+                  className="icon-box text-decoration-none"
+                >
 
                   <FaUser />
 
@@ -266,11 +312,14 @@ function Header() {
                     Account
                   </span>
 
-                </div>
+                </Link>
 
                 {/* WISHLIST */}
 
-                <div className="icon-box">
+                <Link
+                  to="/wishlist"
+                  className="icon-box text-decoration-none"
+                >
 
                   <FaHeart />
 
@@ -278,7 +327,7 @@ function Header() {
                     Wishlist
                   </span>
 
-                </div>
+                </Link>
 
                 {/* CART */}
 

@@ -1,79 +1,70 @@
-import React from "react";
+import React, {
+  useEffect,
+  useState,
+} from "react";
 
 import {
   useParams,
+  Link,
 } from "react-router-dom";
 
 function SearchPage() {
 
   const { query } = useParams();
 
-  /* ALL PRODUCTS */
+  const [products, setProducts] =
+    useState([]);
 
-  const products = [
+  const [loading, setLoading] =
+    useState(true);
 
-    {
-      id: 1,
-      name: "iPhone 15",
-      category: "mobile",
-      price: "$999",
-      image:
-        "https://images.unsplash.com/photo-1695048133142-1a20484d2569",
-    },
+  /* FETCH PRODUCTS */
 
-    {
-      id: 2,
-      name: "Samsung Galaxy",
-      category: "mobile",
-      price: "$899",
-      image:
-        "https://images.unsplash.com/photo-1610945265064-0e34e5519bbf",
-    },
+  useEffect(() => {
 
-    {
-      id: 3,
-      name: "Mens TShirt Black",
-      category: "mens tshirt",
-      price: "$29",
-      image:
-        "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab",
-    },
+    fetch(
+      "https://dummyjson.com/products"
+    )
+      .then((res) => res.json())
+      .then((data) => {
 
-    {
-      id: 4,
-      name: "Mens Oversized TShirt",
-      category: "mens tshirt",
-      price: "$35",
-      image:
-        "https://images.unsplash.com/photo-1503341504253-dff4815485f1",
-    },
+        setProducts(data.products);
 
-    {
-      id: 5,
-      name: "Gaming Mouse",
-      category: "electronics",
-      price: "$49",
-      image:
-        "https://images.unsplash.com/photo-1527814050087-3793815479db",
-    },
+        setLoading(false);
 
-  ];
+      });
+
+  }, []);
 
   /* FILTER PRODUCTS */
 
   const filteredProducts =
     products.filter((product) =>
 
-      product.name
+      product.title
         .toLowerCase()
-        .includes(query.toLowerCase())
+        .includes(
+          query.toLowerCase()
+        )
 
       ||
 
       product.category
         .toLowerCase()
-        .includes(query.toLowerCase())
+        .includes(
+          query.toLowerCase()
+        )
     );
+
+  if (loading) {
+
+    return (
+      <h2 className="text-center py-5">
+        Loading...
+      </h2>
+    );
+
+  }
 
   return (
 
@@ -81,10 +72,10 @@ function SearchPage() {
 
       <h2 className="mb-4">
 
-        Search Results for:
-        {" "}
+        Search Results for{" "}
+
         <span className="text-success">
-          {query}
+          "{query}"
         </span>
 
       </h2>
@@ -93,42 +84,51 @@ function SearchPage() {
 
         {filteredProducts.length > 0 ? (
 
-          filteredProducts.map((product) => (
+          filteredProducts.map(
+            (product) => (
 
-            <div
-              className="col-lg-3 mb-4"
-              key={product.id}
-            >
+              <div
+                className="col-lg-3 col-md-4 col-sm-6 mb-4"
+                key={product.id}
+              >
 
-              <div className="card border-0 shadow-sm h-100 p-3">
+                <div className="card border-0 shadow-sm h-100 p-3">
 
-                <img
-                  src={product.image}
-                  alt={product.name}
-                  className="img-fluid rounded mb-3"
-                  style={{
-                    height: "220px",
-                    objectFit: "cover",
-                  }}
-                />
+                  <Link
+                    to={`/product/${product.id}`}
+                    className="text-decoration-none text-dark"
+                  >
 
-                <h5>
-                  {product.name}
-                </h5>
+                    <img
+                      src={product.thumbnail}
+                      alt={product.title}
+                      className="img-fluid rounded mb-3"
+                      style={{
+                        height: "220px",
+                        objectFit: "cover",
+                      }}
+                    />
 
-                <p className="text-muted mb-2">
-                  {product.category}
-                </p>
+                    <h5>
+                      {product.title}
+                    </h5>
 
-                <h6 className="text-success">
-                  {product.price}
-                </h6>
+                    <p className="text-muted mb-2">
+                      {product.category}
+                    </p>
+
+                    <h6 className="text-success">
+                      ${product.price}
+                    </h6>
+
+                  </Link>
+
+                </div>
 
               </div>
 
-            </div>
-
-          ))
+            )
+          )
 
         ) : (
 
@@ -141,7 +141,9 @@ function SearchPage() {
       </div>
 
     </div>
+
   );
+
 }
 
 export default SearchPage;

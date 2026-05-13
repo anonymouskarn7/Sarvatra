@@ -83,7 +83,10 @@ function Products({
 
   return (
     <>
-      <div className="products-section">
+      <div
+        id="products-section"
+        className="products-section"
+      >
 
         <div className="container">
 
