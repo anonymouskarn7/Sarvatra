@@ -1,0 +1,149 @@
+.hero-section{
+    padding: 40px 0;
+    background: #f6fff8;
+}
+
+/* ================= HERO BANNER ================= */
+
+.hero-banner{
+    height: 500px;
+    border-radius: 30px;
+
+    background: linear-gradient(
+        135deg,
+        #dff6ea,
+        #c7f0ff
+    );
+
+    display: flex;
+    align-items: center;
+
+    padding: 60px;
+
+    overflow: hidden;
+}
+
+.hero-content{
+    max-width: 500px;
+}
+
+.sale-badge{
+    background: white;
+    color: #5f8d4e;
+
+    padding: 10px 20px;
+    border-radius: 30px;
+
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.hero-content h1{
+    font-size: 58px;
+    font-weight: 700;
+
+    margin-top: 25px;
+    margin-bottom: 20px;
+
+    color: #2c3333;
+
+    line-height: 1.2;
+}
+
+.hero-content p{
+    font-size: 18px;
+    color: #5c6b66;
+
+    margin-bottom: 30px;
+}
+
+.hero-content button{
+    border: none;
+
+    background: #5f8d4e;
+    color: white;
+
+    padding: 15px 35px;
+
+    border-radius: 50px;
+
+    font-weight: 600;
+
+    transition: 0.3s;
+}
+
+.hero-content button:hover{
+    background: #89c4e1;
+}
+
+/* ================= PROMO CARDS ================= */
+
+.promo-card{
+    height: 238px;
+
+    border-radius: 25px;
+
+    padding: 35px;
+
+    display: flex;
+    align-items: end;
+
+    color: #2c3333;
+
+    transition: 0.3s;
+}
+
+.promo-card:hover{
+    transform: translateY(-5px);
+}
+
+.promo-one{
+    background: #dff6ea;
+}
+
+.promo-two{
+    background: #c7f0ff;
+}
+
+.promo-card h4{
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.promo-card p{
+    margin: 0;
+    margin-top: 10px;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:991px){
+
+    .hero-banner{
+        height: auto;
+        padding: 40px;
+    }
+
+    .hero-content h1{
+        font-size: 40px;
+    }
+
+    .promo-card{
+        height: 200px;
+    }
+}
+
+@media(max-width:576px){
+
+    .hero-content h1{
+        font-size: 32px;
+    }
+
+    .hero-content p{
+        font-size: 16px;
+    }
+
+    .hero-banner{
+        padding: 30px;
+    }
+}

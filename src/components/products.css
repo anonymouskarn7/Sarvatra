@@ -1,0 +1,130 @@
+.products-section{
+    padding: 70px 0;
+    background: #f6fff8;
+}
+
+/* ================= SECTION TITLE ================= */
+
+.section-title{
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.section-title h2{
+    font-size: 42px;
+    font-weight: 700;
+    color: #2c3333;
+}
+
+.section-title p{
+    color: #6c757d;
+    margin-top: 10px;
+}
+
+/* ================= PRODUCT CARD ================= */
+
+.product-card{
+    background: white;
+    border-radius: 25px;
+
+    overflow: hidden;
+
+    transition: 0.3s;
+
+    height: 100%;
+
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+}
+
+.product-card:hover{
+    transform: translateY(-8px);
+}
+
+/* ================= PRODUCT IMAGE ================= */
+
+.product-image{
+    height: 190px;
+    background: #f8fff9;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+}
+
+.product-image img{
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* ================= PRODUCT CONTENT ================= */
+
+.product-content{
+    padding: 18px;
+}
+
+.product-category{
+    color: #5f8d4e;
+    font-size: 14px;
+    text-transform: capitalize;
+}
+
+.product-content h5{
+    margin-top: 10px;
+    margin-bottom: 12px;
+
+    font-size: 16px;
+    font-weight: 600;
+
+    min-height: 42px;
+}
+
+/* ================= RATING ================= */
+
+.rating{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    color: #f4b400;
+
+    margin-bottom: 20px;
+}
+
+/* ================= PRICE & CART ================= */
+
+.price-cart{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.price-cart h4{
+    margin: 0;
+
+    color: #355e3b;
+    font-weight: 700;
+}
+
+.price-cart button{
+    width: 40px;
+    height: 40px;
+
+    border-radius: 50%;
+    border: none;
+
+    background: #89c4e1;
+    color: white;
+
+    transition: 0.3s;
+}
+
+.price-cart button:hover{
+    background: #5f8d4e;
+}
+
+.price-cart h4{
+    font-size: 22px;
+}

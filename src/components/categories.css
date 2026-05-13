@@ -1,0 +1,58 @@
+.categories-section{
+    padding: 70px 0;
+    background: white;
+}
+
+/* ================= CATEGORY CARD ================= */
+
+.category-card{
+    background: #f8fff9;
+
+    border-radius: 25px;
+
+    padding: 35px 20px;
+
+    text-align: center;
+
+    transition: 0.3s;
+
+    cursor: pointer;
+
+    height: 100%;
+}
+
+.category-card:hover{
+    transform: translateY(-8px);
+
+    background: #dff6ea;
+}
+
+/* ================= ICON ================= */
+
+.category-icon{
+    width: 90px;
+    height: 90px;
+
+    margin: auto;
+    margin-bottom: 20px;
+
+    border-radius: 50%;
+
+    background: #c7f0ff;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-size: 34px;
+
+    color: #355e3b;
+}
+
+.category-card h5{
+    margin: 0;
+
+    font-weight: 600;
+
+    color: #2c3333;
+}

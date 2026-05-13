@@ -1,0 +1,157 @@
+/* ===== NAVBAR ===== */
+
+.custom-navbar{
+    background:#fff;
+    border-top:1px solid #eef5ee;
+    border-bottom:1px solid #eef5ee;
+
+    position:sticky;
+    top:0;
+    z-index:999;
+}
+
+.navbar-wrapper{
+    height:65px;
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
+
+/* ===== ALL CATEGORIES ===== */
+
+.all-categories{
+    height:48px;
+
+    padding:0 22px;
+
+    border-radius:50px;
+
+    background:#5f8d4e;
+    color:#fff;
+
+    display:flex;
+    align-items:center;
+    gap:12px;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+.all-categories:hover{
+    background:#4f7740;
+}
+
+/* ===== MENU ===== */
+
+/* ===== MENU ===== */
+
+.menu-list{
+    flex:1;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    gap:55px;
+
+    margin:0;
+    padding:0;
+
+    list-style:none;
+}
+
+.menu-list li{
+    display:flex;
+    align-items:center;
+    gap:8px;
+
+    font-size:15px;
+    font-weight:500;
+
+    color:#355e3b;
+
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+.menu-list li:hover{
+    color:#89c4e1;
+    transform:translateY(-1px);
+}
+/* ===== MOBILE MENU ===== */
+
+.mobile-menu{
+    position:absolute;
+
+    top:100%;
+    left:0;
+
+    width:280px;
+
+    background:#fff;
+
+    border-radius:0 0 20px 20px;
+
+    box-shadow:0 10px 30px rgba(0,0,0,.08);
+
+    padding:20px;
+
+    opacity:0;
+    visibility:hidden;
+
+    transform:translateY(15px);
+
+    transition:.3s;
+}
+
+.mobile-menu.active{
+    opacity:1;
+    visibility:visible;
+
+    transform:translateY(0);
+}
+
+.mobile-menu ul{
+    list-style:none;
+    margin:0;
+    padding:0;
+}
+
+.mobile-menu li{
+    display:flex;
+    align-items:center;
+    gap:12px;
+
+    padding:14px 10px;
+
+    border-radius:12px;
+
+    color:#355e3b;
+
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+.mobile-menu li:hover{
+    background:#f6fff8;
+    color:#5f8d4e;
+}
+
+/* ===== RESPONSIVE ===== */
+
+@media(max-width:991px){
+
+    .menu-list{
+        display:none;
+    }
+
+    .navbar-wrapper{
+        justify-content:flex-start;
+    }
+}
